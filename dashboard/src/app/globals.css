@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; padding: 0; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background-color: #0d0f1a;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Scrollbar ──────────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar        { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track  { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb  { background: #2a2d4a; border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #3d4070; }
+
+/* ── Animations ─────────────────────────────────────── */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in { animation: slide-in 0.25s ease-out forwards; }
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 0.6s ease-out forwards; }
+
+/* ── Leaflet overrides ──────────────────────────────── */
+.leaflet-container { background: #0d0f1a !important; }
+
+/* CartoDB dark matter is already dark — just tweak saturation */
+.leaflet-tile-pane {
+  filter: saturate(0.6) brightness(0.8) hue-rotate(220deg);
+}
+
+/* City tooltip */
+.smt-tooltip {
+  background: rgba(13, 15, 26, 0.92) !important;
+  border: 1px solid #4c3d8f !important;
+  border-radius: 4px !important;
+  color: #a5b4fc !important;
+  font-size: 10px !important;
+  font-family: ui-monospace, monospace !important;
+  padding: 2px 7px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.3) !important;
+}
+.smt-tooltip::before { display: none !important; }
+.leaflet-control-attribution { display: none !important; }
+.leaflet-control-zoom { display: none !important; }

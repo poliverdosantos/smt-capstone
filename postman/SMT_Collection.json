@@ -1,0 +1,86 @@
+{
+    "info": {
+        "name": "SMT - Sistema de Monitoreo de Tráfico",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8080"
+        }
+    ],
+    "item": [
+        {
+            "name": "Gateway Health",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/nginx-health"
+            }
+        },
+        {
+            "name": "Service Health (Active)",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/health"
+            }
+        },
+        {
+            "name": "Ingest Vehicle - Over Limit",
+            "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/ingest/vehicle",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"sensorId\":\"S-001\",\"plate\":\"XYZ-999\",\"speed\":120,\"limit\":80}"
+                }
+            }
+        },
+        {
+            "name": "Ingest Vehicle - Normal Speed",
+            "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/ingest/vehicle",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"sensorId\":\"S-042\",\"plate\":\"GHI-789\",\"speed\":50,\"limit\":60}"
+                }
+            }
+        },
+        {
+            "name": "Ingest Vehicle - Invalid Payload",
+            "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/v1/ingest/vehicle",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"sensorId\":\"S-001\",\"plate\":\"ABC-123\"}"
+                }
+            }
+        },
+        {
+            "name": "Prometheus Metrics",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/metrics"
+            }
+        }
+    ]
+}
